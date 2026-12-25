@@ -1,0 +1,37 @@
+server:
+  address: 127.0.0.1
+  port: ${LOCAL_BACKEND_PORT:16060}
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+kripto:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${LOCAL_DB_PORT:56432}/guvenli_ileti
+    username: guvenli_ileti
+    password: ${LOCAL_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 1
+      maximum-pool-size: 5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+sms:
+  outbox:
+    enabled: true
+    poll-interval-ms: 1000
+
+app:
+  sms:
+    mode: local
+
+auth:
+  challenge-secret: ${LOCAL_AUTH_SECRET}

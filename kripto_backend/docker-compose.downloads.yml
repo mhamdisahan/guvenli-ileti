@@ -1,0 +1,10 @@
+# Optional override for the desktop update archive.
+services:
+  backend:
+    environment:
+      KRIPTO_UPDATE_DOWNLOAD_DIRECTORY: /app/downloads
+    volumes:
+      - type: bind
+        source: ./downloads
+        target: /app/downloads
+        read_only: true

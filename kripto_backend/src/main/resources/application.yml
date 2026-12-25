@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: guvenli-ileti
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+
+app:
+  sms:
+    mode: ${APP_SMS_MODE:local}
+
+kripto:
+  datasource:
+    url: ${KRIPTO_DB_URL}
+    username: ${KRIPTO_DB_USERNAME}
+    password: ${KRIPTO_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 12
+      minimum-idle: 2
+  update:
+    download-directory: /app/downloads
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+auth:
+  challenge-secret: ${AUTH_CHALLENGE_SECRET}
+twilio:
+  account-sid: ${TWILIO_ACCOUNT_SID:}
+  api-key-sid: ${TWILIO_API_KEY_SID:}
+  api-key-secret: ${TWILIO_API_KEY_SECRET:}
+  messaging-service-sid: ${TWILIO_MESSAGING_SERVICE_SID:}
